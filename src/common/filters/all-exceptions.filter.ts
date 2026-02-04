@@ -48,7 +48,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
     let errors: FormattedError[] = [];
 
     /**
-     * ZOD VALIDATION ERRORS
+     * zod error
      */
     if (exception instanceof ZodError) {
       status = HttpStatus.BAD_REQUEST;
@@ -66,7 +66,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       }));
     } else if (exception instanceof HttpException) {
       /**
-       * HTTP EXCEPTIONS (Validation, Auth, etc.)
+       * http exception (Validation, Auth, etc.)
        */
       status = exception.getStatus();
       const body = exception.getResponse() as
@@ -90,7 +90,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       }
     } else if (isPrismaKnownRequestError(exception)) {
       /**
-       * PRISMA ERRORS (Database)
+       * prisma error (Database)
        */
       const prisma = this.handlePrismaError(exception);
       status = prisma.status;
@@ -104,7 +104,7 @@ export class AllExceptionsFilter implements ExceptionFilter {
       );
     } else if (exception instanceof Error) {
       /**
-       * UNHANDLED ERRORS
+       * unhandled errors
        */
       this.logger.error(
         `Unhandled exception: ${exception.message}`,

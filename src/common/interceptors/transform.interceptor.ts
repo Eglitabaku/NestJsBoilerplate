@@ -22,7 +22,6 @@ export class TransformInterceptor<T>
   ): Observable<DataResponse<T> | T> {
     return next.handle().pipe(
       map((data: unknown) => {
-        // If it's already wrapped or is a paginated response, return as is
         if (
           data &&
           typeof data === "object" &&
